@@ -14,7 +14,7 @@ function App() {
       .then(data => {
         setActors(data)
         console.log(data);
-        
+
       })
   }
 
@@ -22,16 +22,31 @@ function App() {
 
   return (
     <>
-      <ul>
-        {
-          actors.map(actors => (
-            <li key={ actors.id }>
-              <img src={ actors.image } alt={ actors.name } /> <br />
-              { actors.name }
-            </li>
-          ))
-        }
-      </ul>
+      <section id="actors" className="mt-5">
+        <div className="container">
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+
+            {
+              actors.map(actors => (
+                <div className="col" key={ actors.id }>
+                  <div className="card">
+                    <h3 className="card-title">{ actors.name }</h3>
+                    <img className="card-img-top" src={ actors.image } alt={ actors.name } />
+                    <div className="card-body">
+                      <span>{ actors.birth_year } { actors.nationality }</span>
+                      <p className="card-text">
+                        { actors.biography } <br />
+                        <span> <strong>Awards:</strong> { actors.awards }</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+
+          </div>
+        </div>
+      </section>
     </>
   )
 }
